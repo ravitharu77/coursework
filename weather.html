@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>My weather app</title>
+  </head>
+  <body>
+<h1>Weather in Middlesbrough</h1>
+<p id ="myParagraph">Please wait...</p>
+<p id="Pressure">Please wait...</p>
+<script>
+
+
+// Fetch Wolverhampton weather data from API
+fetch('https://api.openweathermap.org/data/2.5/weather?q=middlesbrough&appid=a6f1ac35a4ff2e76c5ca0a2f9f20f719')
+	
+  // Convert response string to json object
+  .then(response => response.json())
+  .then(response => {
+
+    // Display whole API response in browser console (take a look at it!)
+    console.log(response);
+		
+    // Copy one element of response to our HTML paragraph
+    document.getElementById("myParagraph").innerHTML = response.weather[0].description;
+    document.getElementById("Pressure").innerHTML="Pressure: "+response.main.pressure +"pascal";	
+  })
+  .catch(err => {
+	
+    // Display errors in console
+    console.log(err);
+});	
+	
+	</script>
+  </body>
+</html>
